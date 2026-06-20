@@ -6,7 +6,7 @@
 
 ## Key Features
 
-1. **Natural Language Logging**: Log activities in plain text (e.g., *"drove 15km to office, had chicken biryani, ran AC 4 hours"*). Powered by `gemini-2.5-flash`.
+1. **Natural Language Logging**: Log activities in plain text (e.g., *"drove 15km to office, had chicken biryani, ran AC 4 hours"*). Powered by `gemini-3.5-flash`.
 2. **Deterministic Emissions Engine**: Mathematical calculations are run client-side using deterministic formulas rather than relying on LLM arithmetic to prevent hallucinations.
 3. **India-Localized Factors**: Emits localized values reflecting the coal-heavy Indian power grid, local transportation modes (auto-rickshaws, metro, CNG), and composite Indian dishes (veg thali, biryani, paneer masala).
 4. **Interactive Review**: Review and adjust parsed quantities and items. Calculations update instantly in real-time.
@@ -97,4 +97,3 @@ To deploy using Vercel:
 1. Install the Vercel CLI: `npm i -g vercel`
 2. Run: `vercel` in the project directory.
 3. Configure `VITE_GEMINI_API_KEY` in Vercel's environment variables.
-# carbon-coach
