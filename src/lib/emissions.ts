@@ -23,7 +23,7 @@ export function computeEmissions(
   };
 
   for (const row of rows) {
-    let co2e_kg = 0;
+    let co2e_kg: number;
 
     if (row.category === 'transport') {
       const itemKey = row.item as keyof typeof FACTORS.transport;

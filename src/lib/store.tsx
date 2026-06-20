@@ -101,7 +101,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       // Check if we already have a log for this date
       const existingLogIndex = prevState.logs.findIndex(l => l.date === date);
-      let updatedLogs = [...prevState.logs];
+      const updatedLogs = [...prevState.logs];
 
       if (existingLogIndex >= 0) {
         // Merge or replace rows? For ease, let's append these rows to the existing ones
@@ -256,6 +256,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useStore = () => {
   const context = useContext(StoreContext);
   if (context === undefined) {

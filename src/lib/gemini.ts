@@ -84,7 +84,7 @@ Output: [
     return JSON.parse(cleanJsonText);
   } catch (error) {
     console.error('Failed to parse Gemini JSON response:', responseText, error);
-    throw new Error('The AI parser returned an invalid response format. Please try again.');
+    throw new Error('The AI parser returned an invalid response format. Please try again.', { cause: error });
   }
 }
 
@@ -136,6 +136,6 @@ Rules:
     return JSON.parse(cleanJsonText);
   } catch (error) {
     console.error('Failed to parse Gemini Coach response:', responseText, error);
-    throw new Error('The AI Coach returned an invalid response format. Please try again.');
+    throw new Error('The AI Coach returned an invalid response format. Please try again.', { cause: error });
   }
 }

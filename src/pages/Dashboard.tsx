@@ -53,7 +53,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   };
 
   const pieData = Object.entries(weeklyStats.breakdown)
-    .filter(([_, val]) => val > 0)
+    .filter(([, val]) => val > 0)
     .map(([key, val]) => ({
       name: CATEGORY_LABELS[key as Category],
       value: val,

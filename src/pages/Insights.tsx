@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../lib/store';
 import { getCoachActions } from '../lib/gemini';
 import type { CoachAction } from '../lib/gemini';
@@ -8,19 +8,17 @@ export const Insights: React.FC = () => {
   const { state, getWeeklyStats } = useStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [actions, setActions] = useState<CoachAction[]>([]);
-
-  // Load cached plan on mount
-  useEffect(() => {
-    const cached = localStorage.getItem('carbon_coach_last_insights_plan');
-    if (cached) {
-      try {
-        setActions(JSON.parse(cached));
-      } catch (e) {
-        console.error('Error parsing cached insights plan', e);
-      }
+  const [actions, setActions] = useState<CoachAction[]>(() => {
+  const cached = localStorage.getItem('carbon_coach_last_insights_plan');
+  if (cached) {
+    try {
+      return JSON.parse(cached);
+    } catch (e) {
+      console.error('Error parsing cached insights plan', e);
     }
-  }, []);
+  }
+  return [];
+});
 
   const handleGetPlan = async () => {
     setLoading(true);
@@ -57,9 +55,9 @@ export const Insights: React.FC = () => {
       const result = await getCoachActions(JSON.stringify(payload, null, 2));
       setActions(result);
       localStorage.setItem('carbon_coach_last_insights_plan', JSON.stringify(result));
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      setError(err.message || 'An error occurred while generating insights.');
+      setError(err instanceof Error ? err.message : 'An error occurred while generating insights.');
     } finally {
       setLoading(false);
     }

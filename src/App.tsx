@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { StoreProvider } from './lib/store';
 import { Dashboard } from './pages/Dashboard';
 import { LogActivity } from './pages/LogActivity';
@@ -23,15 +23,8 @@ const AppContent: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<string>('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [apiKeyInput, setApiKeyInput] = useState('');
-  const [hasKey, setHasKey] = useState(false);
-
-  // Check if Gemini key is configured
-  useEffect(() => {
-    const key = getGeminiApiKey();
-    setHasKey(!!key);
-    setApiKeyInput(key);
-  }, []);
+  const [apiKeyInput, setApiKeyInput] = useState(() => getGeminiApiKey());
+  const [hasKey, setHasKey] = useState(() => !!getGeminiApiKey());
 
   const handleSaveApiKey = (e: React.FormEvent) => {
     e.preventDefault();

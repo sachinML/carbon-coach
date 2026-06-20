@@ -57,16 +57,16 @@ export const LogActivity: React.FC = () => {
       // 3. Deterministically compute emissions
       const result = computeEmissions(mapped);
       setPreviewRows(result.rows);
-    } catch (err: any) {
-      console.error(err);
-      setError(err.message || 'An error occurred while parsing your entry.');
-    } finally {
+      } catch (err) {
+        console.error(err);
+        setError(err instanceof Error ? err.message : 'An error occurred while parsing your entry.');
+      } finally {
       setLoading(false);
     }
   };
 
   // Handle editing a specific cell
-  const handleEditRow = (id: string, field: keyof ActivityRow, value: any) => {
+  const handleEditRow = (id: string, field: keyof ActivityRow, value: string | number | boolean) => {
     setPreviewRows(prev => {
       const updated = prev.map(row => {
         if (row.id === id) {
